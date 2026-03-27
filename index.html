@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziikun Digital Produk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #F5C842;
+      --gold2: #FFE08A;
+      --dark: #0A0A0F;
+      --dark2: #12121A;
+      --dark3: #1C1C2E;
+      --card: #181825;
+      --border: rgba(245,200,66,0.18);
+      --text: #F0EEE8;
+      --muted: #8A8A9A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.5;
+    }
+
+    /* ── GLOW BLOBS ── */
+    .blob1, .blob2, .blob3 {
+      position: fixed; border-radius: 50%;
+      filter: blur(90px); pointer-events: none; z-index: 0;
+    }
+    .blob1 { width: 500px; height: 500px; background: rgba(245,200,66,0.07); top: -150px; left: -100px; }
+    .blob2 { width: 400px; height: 400px; background: rgba(100,80,245,0.06); bottom: 100px; right: -120px; }
+    .blob3 { width: 300px; height: 300px; background: rgba(245,200,66,0.05); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 32px 0 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 0 60px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+
+    /* ── LOGO SVG ── */
+    .logo-wrap {
+      width: 120px; height: 120px;
+      position: relative; margin-bottom: 32px;
+      animation: floatY 4s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .logo-ring {
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      animation: spinRing 12s linear infinite;
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .logo-ring::after {
+      content: ''; position: absolute;
+      top: -3px; left: 50%; transform: translateX(-50%);
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245,200,66,0.08);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px; font-size: 0.75rem;
+      color: var(--gold2); letter-spacing: 0.08em;
+      font-weight: 600; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp .7s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, var(--gold) 0%, #FFB347 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 18px; max-width: 520px;
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.7; font-weight: 400;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0A0A0F; padding: 14px 32px;
+      border-radius: 10px; font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.02em; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 24px rgba(245,200,66,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,200,66,0.38); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text); padding: 14px 32px;
+      border-radius: 10px; font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.02em; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; gap: 0; justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      overflow: hidden;
+      margin: 56px 0;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat-item {
+      flex: 1; padding: 28px 20px; text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 800;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 6px; letter-spacing: 0.04em; }
+
+    /* ── SECTION TITLE ── */
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.12em; color: var(--gold);
+      font-weight: 700; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 800; line-height: 1.2;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-top: 10px; line-height: 1.65; }
+
+    /* ── PRODUCTS ── */
+    .products { padding: 20px 0 60px; }
+    .products-header { margin-bottom: 36px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media(max-width:640px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px;
+      position: relative; overflow: hidden;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .prod-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(245,200,66,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .prod-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245,200,66,0.4);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+    .prod-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(245,200,66,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 1.4rem;
+    }
+    .prod-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .prod-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+    .prod-tag {
+      display: inline-block; margin-top: 16px;
+      background: rgba(245,200,66,0.1);
+      color: var(--gold2); font-size: 0.72rem;
+      font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* ── WHY ── */
+    .why { padding: 40px 0 60px; }
+    .why-header { margin-bottom: 36px; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:560px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color .2s;
+    }
+    .why-item:hover { border-color: rgba(245,200,66,0.35); }
+    .why-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .why-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 5px; }
+    .why-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── PROFILE CARD ── */
+    .profile-section { padding: 40px 0 60px; }
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px; display: flex;
+      gap: 40px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .profile-card::after {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,200,66,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .avatar-wrap { position: relative; flex-shrink: 0; }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #FFB347 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 2.2rem;
+      font-weight: 800; color: #0A0A0F;
+    }
+    .avatar-badge {
+      position: absolute; bottom: 0; right: 0;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+    }
+    .profile-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
+    }
+    .profile-handle { color: var(--gold); font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
+    .profile-bio { font-size: 0.88rem; color: var(--muted); line-height: 1.65; max-width: 440px; }
+    .profile-tags { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .ptag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text); font-size: 0.75rem;
+      padding: 4px 12px; border-radius: 999px;
+      font-weight: 500;
+    }
+    @media(max-width:600px) {
+      .profile-card { flex-direction: column; }
+      header { flex-direction: column; gap: 16px; }
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testi-section { padding: 0 0 60px; }
+    .testi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media(max-width:660px) { .testi-grid { grid-template-columns: 1fr; } }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .testi-text { font-size: 0.84rem; color: var(--muted); line-height: 1.65; font-style: italic; }
+    .testi-author { margin-top: 16px; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 800;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .footer-text { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-top: 20px; }
+    .footer-links a {
+      color: var(--muted); font-size: 0.8rem; text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob1"></div>
+<div class="blob2"></div>
+<div class="blob3"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <!-- Inline Mini Logo -->
+      <svg width="36" height="36" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="60" rx="14" fill="#F5C842"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+          font-family="Syne, sans-serif" font-weight="800" font-size="26" fill="#0A0A0F">Z</text>
+      </svg>
+      <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-0.01em;">
+        Ziikun <span style="color:var(--gold);">Digital</span>
+      </span>
+    </div>
+    <nav class="nav-links">
+      <a href="#">Produk</a>
+      <a href="#">Tentang</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- Big Logo -->
+    <div class="logo-wrap">
+      <div class="logo-ring"></div>
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5C842"/>
+            <stop offset="100%" stop-color="#FFB347"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Outer circle -->
+        <circle cx="60" cy="60" r="58" fill="#12121A" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <!-- Inner decorative ring -->
+        <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(245,200,66,0.15)" stroke-width="1"/>
+        <!-- Corner dots -->
+        <circle cx="60" cy="14" r="3" fill="#F5C842" opacity="0.6"/>
+        <circle cx="60" cy="106" r="3" fill="#F5C842" opacity="0.6"/>
+        <circle cx="14" cy="60" r="3" fill="#F5C842" opacity="0.6"/>
+        <circle cx="106" cy="60" r="3" fill="#F5C842" opacity="0.6"/>
+        <!-- Z Letter -->
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+          font-family="Syne, sans-serif" font-weight="800" font-size="52" fill="url(#goldGrad)"
+          filter="url(#glow)">Z</text>
+        <!-- Decorative spark lines -->
+        <line x1="30" y1="38" x2="38" y2="38" stroke="rgba(245,200,66,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="82" y1="82" x2="90" y2="82" stroke="rgba(245,200,66,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="34" y1="34" x2="34" y2="42" stroke="rgba(245,200,66,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="86" y1="78" x2="86" y2="86" stroke="rgba(245,200,66,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Toko Digital Terpercaya
+    </div>
+
+    <h1>
+      Temukan Produk Digital<br>
+      <span class="accent">Terbaik Untukmu</span>
+    </h1>
+    <p class="hero-sub">
+      Ziikun Digital Produk hadir sebagai destinasi unggulan untuk E-Book, Template, dan berbagai produk digital berkualitas tinggi yang siap download dan langsung digunakan.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Lihat Produk →</a>
+      <a href="#" class="btn-secondary">Tentang Kami</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Produk Digital</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2K+</div>
+      <div class="stat-label">Pelanggan Puas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Digital Instant</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Rating Toko</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PRODUCTS -->
+  <section class="products">
+    <div class="products-header">
+      <div class="section-label">Kategori Produk</div>
+      <h2 class="section-title">Apa yang Kami Jual?</h2>
+      <p class="section-sub">Koleksi produk digital premium yang dirancang untuk membantu bisnis dan kehidupanmu.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-icon">📖</div>
+        <div class="prod-name">E-Book</div>
+        <div class="prod-desc">Buku digital berkualitas tinggi dengan topik bisnis, pengembangan diri, teknologi, dan masih banyak lagi.</div>
+        <span class="prod-tag">Best Seller</span>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">🎨</div>
+        <div class="prod-name">Template Desain</div>
+        <div class="prod-desc">Template Canva, PowerPoint, Figma, dan Notion siap pakai untuk konten media sosial dan presentasi.</div>
+        <span class="prod-tag">Populer</span>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">💼</div>
+        <div class="prod-name">Template Bisnis</div>
+        <div class="prod-desc">Proposal, invoice, laporan keuangan, dan dokumen bisnis profesional yang langsung bisa digunakan.</div>
+        <span class="prod-tag">Terbaru</span>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">🎓</div>
+        <div class="prod-name">Materi Belajar</div>
+        <div class="prod-desc">Modul pembelajaran, worksheet, dan panduan belajar untuk pelajar dan profesional muda.</div>
+        <span class="prod-tag">Edukatif</span>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">📊</div>
+        <div class="prod-name">Spreadsheet & Tools</div>
+        <div class="prod-desc">File Excel dan Google Sheets siap pakai untuk manajemen keuangan, jadwal, dan analisis data.</div>
+        <span class="prod-tag">Produktif</span>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">✨</div>
+        <div class="prod-name">Produk Lainnya</div>
+        <div class="prod-desc">Filter preset, font digital, sticker pack, dan berbagai produk digital kreatif lainnya.</div>
+        <span class="prod-tag">Eksklusif</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHY US -->
+  <section class="why">
+    <div class="why-header">
+      <div class="section-label">Keunggulan Kami</div>
+      <h2 class="section-title">Mengapa Pilih Ziikun?</h2>
+      <p class="section-sub">Kami berkomitmen memberikan pengalaman belanja digital yang mudah, aman, dan memuaskan.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div>
+          <div class="why-title">Pengiriman Instan</div>
+          <div class="why-text">Setelah pembayaran dikonfirmasi, produk langsung bisa didownload tanpa menunggu lama.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔒</div>
+        <div>
+          <div class="why-title">Transaksi Aman</div>
+          <div class="why-text">Sistem pembayaran terpercaya dengan berbagai metode yang aman dan mudah.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💎</div>
+        <div>
+          <div class="why-title">Kualitas Premium</div>
+          <div class="why-text">Setiap produk diseleksi dan dibuat dengan standar kualitas tinggi oleh tim kami.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🤝</div>
+        <div>
+          <div class="why-title">Support Responsif</div>
+          <div class="why-text">Tim kami siap membantu 7 hari seminggu jika kamu memiliki pertanyaan atau kendala.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PROFILE -->
+  <section class="profile-section">
+    <div class="section-label" style="margin-bottom:10px;">Tentang Kami</div>
+    <div class="profile-card">
+      <div class="avatar-wrap">
+        <div class="avatar">Z</div>
+        <div class="avatar-badge">✓</div>
+      </div>
+      <div>
+        <div class="profile-name">Ziikun Digital Produk</div>
+        <div class="profile-handle">@ziikun.digital</div>
+        <div class="profile-bio">
+          Ziikun Digital Produk adalah toko digital yang hadir untuk memudahkan kamu mendapatkan produk-produk digital berkualitas tinggi dengan harga yang terjangkau. Dari E-Book hingga Template, semua tersedia di satu tempat — siap download, siap pakai!
+        </div>
+        <div class="profile-tags">
+          <span class="ptag">E-Book</span>
+          <span class="ptag">Template</span>
+          <span class="ptag">Digital Produk</span>
+          <span class="ptag">Desain</span>
+          <span class="ptag">Bisnis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-section" style="padding-top:50px;">
+    <div style="margin-bottom:32px;">
+      <div class="section-label">Testimoni</div>
+      <h2 class="section-title">Kata Mereka 💬</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"E-Booknya sangat membantu! Isinya lengkap dan mudah dipahami. Pasti beli lagi di sini."</div>
+        <div class="testi-author">— Rina S., Jakarta</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Template Canva-nya keren banget, langsung bisa dipakai buat konten IG. Super worth it!"</div>
+        <div class="testi-author">— Dimas A., Surabaya</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">"Pelayanan cepat dan responsif. Download langsung setelah bayar. Recommended banget!"</div>
+        <div class="testi-author">— Sari W., Bandung</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Ziikun Digital Produk</div>
+    <div class="footer-text">Destinasi Digital Terpercaya · E-Book · Template · Digital Produk</div>
+    <div class="footer-links">
+      <a href="#">Shopee</a>
+      <a href="#">Tokopedia</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div style="margin-top:24px;font-size:0.75rem;color:var(--muted);">
+      © 2025 Ziikun Digital Produk · Semua Hak Dilindungi
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
